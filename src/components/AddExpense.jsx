@@ -4,24 +4,34 @@ function AddExpense({ onAddExpense }) {
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("Food");
   const [date, setDate] = useState("");
+  const [errors, setErrors] = useState({});
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    if (!description || !amount || !date) {
-      alert("Please fill in all fields");
-      return;
+    const newErrors = {};
+
+    if (!description.trim()) {
+      newErrors.description = "Please enter a description";
     }
 
-    if (Number(amount) <= 0) {
-      alert("Amount must be greater than zero");
-      return;
+    if (!amount || Number(amount) <= 0) {
+      newErrors.amount = "Amount must be greater than zero";
+    }
+
+    if (!date) {
+      newErrors.date = "Please select a date";
     }
 
     const today = new Date().toISOString().split("T")[0];
 
-    if (date > today) {
-      alert("Date cannot be in the future");
+    if (date && date > today) {
+      newErrors.date = "Date cannot be in the future";
+    }
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length > 0) {
       return;
     }
 
@@ -53,6 +63,9 @@ function AddExpense({ onAddExpense }) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
+          {errors.description && (
+            <p className="error-message">{errors.description}</p>
+          )}
         </div>
 
         <div>
@@ -63,6 +76,7 @@ function AddExpense({ onAddExpense }) {
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
           />
+          {errors.amount && <p className="error-message">{errors.amount}</p>}
         </div>
 
         <div>
@@ -87,6 +101,7 @@ function AddExpense({ onAddExpense }) {
             value={date}
             onChange={(e) => setDate(e.target.value)}
           />
+          {errors.date && <p className="error-message">{errors.date}</p>}
         </div>
 
         <button type="submit" className="save-btn">

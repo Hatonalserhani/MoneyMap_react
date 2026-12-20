@@ -424,3 +424,8 @@ header h1 {
 .transactions tbody tr:hover {
   background: #f7f9f7;
 }
+.error-message {
+  color: #d9534f;
+  font-size: 14px;
+  margin-top: 5px;
+}

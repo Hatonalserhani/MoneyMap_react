@@ -1,3 +1,12 @@
+import {
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+
 function Insights({ expenses }) {
   const totalExpenses = expenses.reduce(
     (total, expense) => total + expense.amount,
@@ -29,19 +38,6 @@ function Insights({ expenses }) {
     Entertainment: "#d9b7a7",
     Other: "#c8b8a6",
   };
-
-  let currentAngle = 0;
-
-  const chartGradient = categoryPercentages
-    .map(({ category, percentage }) => {
-      const startAngle = currentAngle;
-      currentAngle += Number(percentage);
-
-      const color = categoryColors[category] || "#d9b7a7";
-
-      return `${color} ${startAngle}% ${currentAngle}%`;
-    })
-    .join(", ");
 
   return (
     <div className="insights">
@@ -83,17 +79,29 @@ function Insights({ expenses }) {
         <div className="insight-card">
           <h3>Spending Overview</h3>
 
-          <div
-            className="donut-chart"
-            style={{
-              background: `conic-gradient(${chartGradient})`,
-            }}
-          >
-            <div className="donut-center">
-              <span>Total</span>
-              <strong>{totalExpenses} ⃁</strong>
-            </div>
-          </div>
+          <ResponsiveContainer width="100%" height={280}>
+            <PieChart>
+              <Pie
+                data={categoryPercentages}
+                dataKey="amount"
+                nameKey="category"
+                cx="50%"
+                cy="50%"
+                outerRadius={100}
+                label
+              >
+                {categoryPercentages.map((entry) => (
+                  <Cell
+                    key={entry.category}
+                    fill={categoryColors[entry.category] || "#d9b7a7"}
+                  />
+                ))}
+              </Pie>
+
+              <Tooltip />
+              <Legend />
+            </PieChart>
+          </ResponsiveContainer>
         </div>
       </div>
     </div>
